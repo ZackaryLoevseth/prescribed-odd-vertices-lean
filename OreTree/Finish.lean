@@ -1,8 +1,12 @@
-import OreTree.Complete
+module
+
+public import OreTree.Complete
 
 /-!
 # End of Section 4: the largest admissible tree is spanning
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

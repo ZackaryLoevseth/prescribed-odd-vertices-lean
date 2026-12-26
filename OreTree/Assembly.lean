@@ -1,4 +1,6 @@
-import OreTree.Fill
+module
+
+public import OreTree.Fill
 
 /-!
 # Joining the paths of a minimal cover
@@ -6,6 +8,8 @@ import OreTree.Fill
 `St` is the state after some merges of three components: a list `L` of disjoint trees, the number `cf v` of free marks
 at `v`, and the set `J` of merger vertices.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

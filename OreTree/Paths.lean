@@ -1,4 +1,6 @@
-import OreTree.Finish
+module
+
+public import OreTree.Finish
 
 /-!
 # Path covers
@@ -6,6 +8,8 @@ import OreTree.Finish
 A path is a list of distinct vertices with consecutive ones adjacent. `Cov G X z P` says that the paths in the list `P`
 partition `X`, and that `z` is an end of its path.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

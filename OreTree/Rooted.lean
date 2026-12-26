@@ -1,4 +1,6 @@
-import OreTree.Base
+module
+
+public import OreTree.Base
 
 /-!
 # Rooted trees given by a parent function
@@ -6,6 +8,8 @@ import OreTree.Base
 A tree on a vertex set `U` is stored as a parent function with a fixed root. All changes of trees in the proof are
 changes of a few values of the parent function.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

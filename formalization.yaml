@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Spanning trees with prescribed odd vertices under Ore's condition"
+  description: >-
+    Let G be a finite simple graph on n vertices in which any two different nonadjacent vertices have
+    degree sum at least n + 1. This project proves that for every nonempty set S of vertices of even size,
+    G has a spanning tree in which every vertex of S has degree 1 or 3 and every other vertex has degree 2.
+    Wang and Wu (arXiv:2612.41223, 2026) proved this when, in addition, any two different vertices of S have degree
+    sum at least n + 1, and asked in Question 4.2 whether the additional condition is needed. The theorem
+    says that it is not. The first public proof known to the author is by the GitHub user ishanpakuwal (26
+    December 2026). The proof here was found without knowledge of that one. It follows the plan of Wang and
+    Wu, and every step it takes from their paper is proved in Lean as well.
+  authors:
+    - "Zackary Loevseth"
+  responsible_maintainers:
+    - "Zackary Loevseth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C05, 05C07, 05C45]
+
+sources:
+  - title: "Subcubic spanning trees with prescribed odd vertices: an Ore-type condition suffices"
+    authors:
+      - "ishanpakuwal (GitHub user)"
+    id: "https://github.com/ishanpakuwal/open-math-proofs/blob/bf5686004f06b5701a4b1942277782413994e729/ore-subcubic-trees/proof.md"
+    type: "web post"
+    location: "GitHub repository open-math-proofs, folder ore-subcubic-trees, 26 December 2026"
+    relationship: independently-proves
+    note: >-
+      The first public proof of the theorem known to the author. It is a written, AI-assisted proof that
+      uses Sections 2 and 3 of the paper by Wang and Wu. The proof here was found without knowledge of it.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Subcubic spanning trees with a prescribed set of odd-degree vertices"
+    authors:
+      - "Tao Wang"
+      - "Baoyindureng Wu"
+    id: "https://arxiv.org/abs/2612.41223v1"
+    type: paper
+    location: "arXiv:2612.41223, version 1, December 2026, Theorem 1.2 and Question 4.2"
+    relationship: adapts
+    note: >-
+      Asks the question that the theorem answers, and proves the case in which any two vertices of S also
+      have degree sum at least n + 1, adjacent or not. The proof here follows the plan of this paper (an insertion lemma, a
+      tree built from a path cover, then an extension to all of S) and adds the choice of a leaf in
+      advance. All steps are proved in Lean, including those taken from the paper.
+    license: "arXiv.org perpetual, non-exclusive license 1.0"
+    author_endorsement: not-contacted
+  - title: "Hamilton connected graphs"
+    authors:
+      - "Oystein Ore"
+    type: paper
+    location: "J. Math. Pures Appl. (9) 42 (1963), 21-27"
+    relationship: background
+    note: "The case in which S has two elements: a Hamilton path between any two given vertices."
+
+related_formalizations:
+  - id: "https://github.com/ishanpakuwal/open-math-proofs/tree/bf5686004f06b5701a4b1942277782413994e729/ore-subcubic-trees/lean"
+    relationship: independent
+    note: >-
+      Lean proofs of the insertion lemma and of some counting steps of the first public proof. The theorem
+      as a whole is not proved in Lean there, as its text says.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Combinatorics/SimpleGraph/Hamiltonian/Closure.lean"
+    relationship: independent
+    note: >-
+      Proves Ore's theorem on Hamilton cycles and Ore's degree condition for a Hamilton path. The file does
+      not have Hamilton paths with given ends or spanning trees with given odd vertices.
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2602.13750"
+    relationship: independent
+    note: >-
+      Counts the spanning trees of complete and complete bipartite graphs in which all degrees are odd. It
+      has no degree condition on a general graph.
+
+status:
+  scope: >-
+    Formalized: the whole theorem, for every finite simple graph with the degree sum condition and every
+    nonempty set S of even size, with no further hypothesis. Not formalized: that n + 1 cannot be replaced by n, which is shown by examples
+    outside Lean. A computer test of the theorem on all graphs with at most nine vertices is not part of the
+    Lean proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude wrote the Lean statement, the Lean proofs and the documentation, and ran Lean, nanoda, con-ron
+        and lake comparator in a cloud container.
+      cost:
+        wall_time: "less than one day, 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "cloud container with 4 CPU cores, no GPU"
+    - method: agent
+      models: ["GPT (OpenAI)", "Gemini (Google)"]
+      framework: "Codex and Gemini"
+      tool_setup: >-
+        GPT found the written proof that the Lean proof follows. Gemini reviewed the written proof and gave
+        the more general form of the lemma on two vertices that the Lean proof uses.
+  spend_usd: "subscription-based"
+  notes: >-
+    Zackary Loevseth designed the AI orchestration, including the instructions and verification steps used
+    throughout the research.
+
+fidelity:
+  divergences: >-
+    (1) A spanning tree of G is a simple graph T on the same vertex type with T <= G that is a tree in
+    Mathlib's sense. (2) The conclusion also says that adjacency in T is decidable, because Lean gets
+    the finite neighbor sets for the degrees in T from it. (3) The vertex type is finite with decidable equality, and adjacency in G is decidable. For a
+    finite graph this is no restriction. (4) Wang and Wu ask a question; the theorem is the positive answer.
+    (5) They assume that n is at least 2. The theorem leaves this out, because a nonempty set of even size
+    has at least two elements. No other difference is known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic)"
+    - "Gemini (Google)"
+  notes: >-
+    Claude and Gemini compared the Lean statement and this description with Theorem 1.2 and Question 4.2 of
+    Wang and Wu. The copy that Gemini was given had two deliberate errors, and it found both. No person has compared the Lean code with the written proof line by line.
+
+alignment:
+  namespace: "OreTree"
+  statements:
+    - source: "The positive answer to Question 4.2 of arXiv:2612.41223, and the theorem of ore-subcubic-trees/proof.md"
+      lean: "OreTree.spanning_tree_prescribed_odd"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. No code was taken from the related formalizations. The script
+  scripts/verify-comparator.sh comes from the Palomar template.

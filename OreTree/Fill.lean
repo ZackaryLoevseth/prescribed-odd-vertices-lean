@@ -1,4 +1,6 @@
-import OreTree.Paths
+module
+
+public import OreTree.Paths
 
 /-!
 # Filling the free marks
@@ -6,6 +8,8 @@ import OreTree.Paths
 `A` is the set `S ∖ {z}`, so its complement is the set `X` of Section 2. The number `cf v` counts the free marks at `v`:
 the edges still missing at `v ∈ X`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

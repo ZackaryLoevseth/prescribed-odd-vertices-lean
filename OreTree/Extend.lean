@@ -1,8 +1,12 @@
-import OreTree.Moves
+module
+
+public import OreTree.Moves
 
 /-!
 # Adding two vertices with many neighbours to a tree
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,0 +1,11 @@
+Challenge.lean as it is                                 accepted: Your solution is okay!
+degree sum n + 1 changed to n                           refused: error: Challenge and solution theorem statement do not match: 'OreTree.spanning_tree_prescribed_odd'
+S may be empty                                          refused: error: Challenge and solution theorem statement do not match: 'OreTree.spanning_tree_prescribed_odd'
+the size of S may be odd                                refused: error: Challenge and solution theorem statement do not match: 'OreTree.spanning_tree_prescribed_odd'
+only degree 1 on S                                      refused: error: Challenge and solution theorem statement do not match: 'OreTree.spanning_tree_prescribed_odd'
+T acyclic instead of a tree                             refused: error: Challenge and solution theorem statement do not match: 'OreTree.spanning_tree_prescribed_odd'
+the vertices outside S left out                         refused: error: Challenge and solution theorem statement do not match: 'OreTree.spanning_tree_prescribed_odd'
+only a comment changed                                  accepted: Your solution is okay!
+false proof of the theorem, Lean                        refused: Lean default kernel rejected the solution
+false proof of the theorem, nanoda                      refused: nanoda kernel rejected the solution
+false proof of the theorem, con-ron                     refused: con-ron kernel rejected the solution
