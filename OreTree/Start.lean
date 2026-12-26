@@ -1,10 +1,14 @@
-import OreTree.Three
+module
+
+public import OreTree.Three
 
 /-!
 # The starting position, two or more paths
 
 A minimal path cover gives the first state `St` with `J = ∅`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

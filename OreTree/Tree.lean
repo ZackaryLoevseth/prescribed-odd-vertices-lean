@@ -1,10 +1,14 @@
-import OreTree.Extend
+module
+
+public import OreTree.Extend
 
 /-!
 # Trees known by their degrees
 
 `Tr G U d` says that `G` has a tree with vertex set `U` in which each `v ∈ U` has degree `d v`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

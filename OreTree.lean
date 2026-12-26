@@ -1,1 +1,3 @@
-import OreTree.Main
+module
+
+public import OreTree.Main

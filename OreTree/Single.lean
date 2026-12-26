@@ -1,10 +1,14 @@
-import OreTree.Start
+module
+
+public import OreTree.Start
 
 /-!
 # The starting position, one path
 
 The path is changed until its free end has a neighbour in `A`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

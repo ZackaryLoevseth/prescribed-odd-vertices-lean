@@ -1,4 +1,6 @@
-import OreTree.Single
+module
+
+public import OreTree.Single
 
 /-!
 # The theorem
@@ -7,6 +9,8 @@ Let `G` be a graph on `n` vertices in which any two nonadjacent vertices have de
 nonempty set `S` of even size, `G` has a spanning tree with degree 1 or 3 at the vertices of `S` and degree 2 at all
 other vertices.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

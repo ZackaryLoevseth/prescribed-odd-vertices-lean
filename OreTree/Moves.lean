@@ -1,4 +1,6 @@
-import OreTree.Rooted
+module
+
+public import OreTree.Rooted
 
 /-!
 # Three moves on rooted trees
@@ -6,6 +8,8 @@ import OreTree.Rooted
 `regraft` moves a branch to another parent. `insertAt` is the rooted insertion of Section 1, `subdivide` and
 `extend` are the two extensions of Section 4, and `replace` exchanges a vertex for an outside one.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

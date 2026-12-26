@@ -1,8 +1,12 @@
-import OreTree.Tree
+module
+
+public import OreTree.Tree
 
 /-!
 # Sections 3 and 4: from an admissible tree to a spanning one
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

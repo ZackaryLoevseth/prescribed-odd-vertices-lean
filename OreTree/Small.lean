@@ -1,8 +1,12 @@
-import OreTree.Assembly
+module
+
+public import OreTree.Assembly
 
 /-!
 # The end of the assembly: one, two or three components
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,8 +1,12 @@
-import OreTree.Small
+module
+
+public import OreTree.Small
 
 /-!
 # Three components without a merge, and the end of Section 2
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 
