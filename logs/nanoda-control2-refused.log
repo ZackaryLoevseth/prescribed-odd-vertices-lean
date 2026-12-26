@@ -1,0 +1,7 @@
+
+thread 'thread_2' (32461) panicked at src/tc.rs:985:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'thread_1' (32460) panicked at src/tc.rs:985:71:
+assertion failed: self.def_eq(u, v)

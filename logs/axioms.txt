@@ -1,0 +1,8 @@
+@OreTree.exists_spanning_tree : ∀ {V : Type u_1} [inst : DecidableEq V] [inst_1 : Fintype V] (G : SimpleGraph V)
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (x y : V), x ≠ y → ¬G.Adj x y → Fintype.card V + 1 ≤ G.degree x + G.degree y) →
+    ∀ (S : Finset V),
+      S.Nonempty →
+        Even S.card →
+          ∃ T x, T ≤ G ∧ T.IsTree ∧ ∀ (v : V), if v ∈ S then T.degree v = 1 ∨ T.degree v = 3 else T.degree v = 2
+'OreTree.exists_spanning_tree' depends on axioms: [propext, Classical.choice, Quot.sound]

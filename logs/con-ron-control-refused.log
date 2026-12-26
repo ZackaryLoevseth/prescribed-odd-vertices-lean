@@ -1,0 +1,3 @@
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: rejected: type mismatch in theorem [at theorem OreTree.goal, fold position 10958] (--verified) t=2.445s
+exit 1
