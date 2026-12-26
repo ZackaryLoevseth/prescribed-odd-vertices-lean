@@ -16,7 +16,7 @@ degree 1 or 3 and every other vertex has degree 2.
 
 This answers Question 4.2 of T. Wang and B. Wu, arXiv:2612.41223. The first public proof known to us is in
 https://github.com/ishanpakuwal/open-math-proofs, folder `ore-subcubic-trees` (26 December 2026). The proof here was found
-independently.
+without knowledge of that one and follows the plan of Wang and Wu.
 
 **Not stated here.** That `n + 1` cannot be replaced by `n`.
 -/
@@ -26,7 +26,7 @@ independently.
 namespace OreTree
 
 /-- **Main theorem.** `T ≤ G` says that `T` is a subgraph of `G` on the same vertex set, so `T.IsTree` makes it a spanning tree.
-The second component of the existential says only that adjacency in `T` can be decided, which `T.degree` needs. -/
+The second component of the existential says only that adjacency in `T` can be decided. Lean gets the degrees in `T` from it. -/
 theorem spanning_tree_prescribed_odd {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hO : ∀ x y, x ≠ y → ¬ G.Adj x y → Fintype.card V + 1 ≤ G.degree x + G.degree y)
     (S : Finset V) (hne : S.Nonempty) (hS : Even S.card) :

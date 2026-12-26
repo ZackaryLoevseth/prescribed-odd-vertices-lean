@@ -9,7 +9,7 @@ public import OreTree
 namespace OreTree
 
 /-- **Main theorem.** `T ≤ G` says that `T` is a subgraph of `G` on the same vertex set, so `T.IsTree` makes it a spanning tree.
-The second component of the existential says only that adjacency in `T` can be decided, which `T.degree` needs. -/
+The second component of the existential says only that adjacency in `T` can be decided. Lean gets the degrees in `T` from it. -/
 theorem spanning_tree_prescribed_odd {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (hO : ∀ x y, x ≠ y → ¬ G.Adj x y → Fintype.card V + 1 ≤ G.degree x + G.degree y)
     (S : Finset V) (hne : S.Nonempty) (hS : Even S.card) :

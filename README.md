@@ -4,7 +4,7 @@ Lean 4 with Mathlib (both v4.37.0-rc1). No `sorry`, no extra hypothesis. The onl
 
 ## What is proved
 
-Let G be a finite simple graph on n vertices in which any two different nonadjacent vertices have degree sum at least n + 1. For every nonempty set S of even size, G has a spanning tree with degree 1 or 3 at every vertex of S and degree 2 at every other vertex. This answers Question 4.2 of T. Wang and B. Wu, [arXiv:2612.41223](https://arxiv.org/abs/2612.41223). The first public proof of the theorem that we know of is in [ishanpakuwal/open-math-proofs](https://github.com/ishanpakuwal/open-math-proofs/tree/main/ore-subcubic-trees) (26 December 2026). The proof here was found independently.
+Let G be a finite simple graph on n vertices in which any two different nonadjacent vertices have degree sum at least n + 1. For every nonempty set S of even size, G has a spanning tree with degree 1 or 3 at every vertex of S and degree 2 at every other vertex. This answers Question 4.2 of T. Wang and B. Wu, [arXiv:2612.41223](https://arxiv.org/abs/2612.41223). The first public proof of the theorem that we know of is in [ishanpakuwal/open-math-proofs](https://github.com/ishanpakuwal/open-math-proofs/tree/main/ore-subcubic-trees) (26 December 2026). The proof here was found without knowledge of that one and follows the plan of Wang and Wu.
 
 Read `Challenge.lean` first. It holds the final statement, adds no definition and imports only Mathlib, so all notions are Mathlib's own (`SimpleGraph`, `IsTree`, `degree`):
 

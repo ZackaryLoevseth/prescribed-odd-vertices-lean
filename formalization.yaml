@@ -10,8 +10,8 @@ project:
     Wang and Wu (arXiv:2612.41223, 2026) proved this when, in addition, any two different vertices of S have degree
     sum at least n + 1, and asked in Question 4.2 whether the additional condition is needed. The theorem
     says that it is not. The first public proof known to the author is by the GitHub user ishanpakuwal (26
-    December 2026). The proof here was found independently and does not rest on unproved results of other
-    papers.
+    December 2026). The proof here was found without knowledge of that one. It follows the plan of Wang and
+    Wu, and every step it takes from their paper is proved in Lean as well.
   authors:
     - "Zackary Loevseth"
   responsible_maintainers:
@@ -45,7 +45,7 @@ sources:
     relationship: adapts
     note: >-
       Asks the question that the theorem answers, and proves the case in which any two vertices of S also
-      have degree sum at least n + 1. The proof here follows the plan of this paper (an insertion lemma, a
+      have degree sum at least n + 1, adjacent or not. The proof here follows the plan of this paper (an insertion lemma, a
       tree built from a path cover, then an extension to all of S) and adds the choice of a leaf in
       advance. All steps are proved in Lean, including those taken from the paper.
     license: "arXiv.org perpetual, non-exclusive license 1.0"
@@ -67,8 +67,8 @@ related_formalizations:
   - id: "https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Combinatorics/SimpleGraph/Hamiltonian/Closure.lean"
     relationship: independent
     note: >-
-      Proves Ore's theorem on Hamilton cycles and Ore's degree condition for a Hamilton path. It does not
-      have Hamilton paths with given ends or spanning trees with given odd vertices.
+      Proves Ore's theorem on Hamilton cycles and Ore's degree condition for a Hamilton path. The file does
+      not have Hamilton paths with given ends or spanning trees with given odd vertices.
   - id: "https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2602.13750"
     relationship: independent
     note: >-
@@ -77,8 +77,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: the whole theorem, for every finite simple graph and every nonempty set S of even size, with
-    no extra hypothesis. Not formalized: that n + 1 cannot be replaced by n, which is shown by examples
+    Formalized: the whole theorem, for every finite simple graph with the degree sum condition and every
+    nonempty set S of even size, with no further hypothesis. Not formalized: that n + 1 cannot be replaced by n, which is shown by examples
     outside Lean. A computer test of the theorem on all graphs with at most nine vertices is not part of the
     Lean proof.
   sorry_count: 0
@@ -111,18 +111,20 @@ automation:
 fidelity:
   divergences: >-
     (1) A spanning tree of G is a simple graph T on the same vertex type with T <= G that is a tree in
-    Mathlib's sense. (2) The conclusion also says that adjacency in T is decidable, because Mathlib's degree
-    needs it. (3) The vertex type is finite with decidable equality, and adjacency in G is decidable. For a
-    finite graph this is no restriction. (4) Wang and Wu ask a question; the theorem is the positive answer,
-    in the words of the first public proof. No other difference is known.
+    Mathlib's sense. (2) The conclusion also says that adjacency in T is decidable, because Lean gets
+    the finite neighbor sets for the degrees in T from it. (3) The vertex type is finite with decidable equality, and adjacency in G is decidable. For a
+    finite graph this is no restriction. (4) Wang and Wu ask a question; the theorem is the positive answer.
+    (5) They assume that n is at least 2. The theorem leaves this out, because a nonempty set of even size
+    has at least two elements. No other difference is known.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude (Anthropic)"
+    - "Gemini (Google)"
   notes: >-
-    Claude compared the Lean statement with Question 4.2 and with the theorem of the first public proof. No
-    person has compared the Lean code with the written proof line by line.
+    Claude and Gemini compared the Lean statement and this description with Theorem 1.2 and Question 4.2 of
+    Wang and Wu. The copy that Gemini was given had two deliberate errors, and it found both. No person has compared the Lean code with the written proof line by line.
 
 alignment:
   namespace: "OreTree"
